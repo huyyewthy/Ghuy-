@@ -1,0 +1,31 @@
+local vu = game:GetService("VirtualUser")
+game.Players.LocalPlayer.Idled:Connect(function()
+    vu:Button2Down(Vector2.new(0,0),workspace.CurrentCamera.CFrame)
+    task.wait(1)
+    vu:Button2Up(Vector2.new(0,0),workspace.CurrentCamera.CFrame)
+end)for _,v in pairs(workspace:GetDescendants()) do
+    if v:FindFirstChild("Humanoid") then
+        local h = Instance.new("Highlight", v)
+        h.FillColor = Color3.fromRGB(255,0,0)
+    end
+endBtn(f1,"Auto Click",UDim2.new(0,20,0,80),function()
+    _G.click = not _G.click
+    while _G.click do
+        game:GetService("VirtualUser"):ClickButton1(Vector2.new())
+        task.wait(0.2)
+    end
+end)local islands = {
+    Starter = Vector3.new(0,10,0),
+    Desert = Vector3.new(500,10,300),
+    Ice = Vector3.new(-400,10,800),
+    Sky = Vector3.new(1000,300,1000)
+}
+
+local function TP(name)
+    local char = game.Players.LocalPlayer.Character
+    if char then
+        char:WaitForChild("HumanoidRootPart").CFrame = CFrame.new(islands[name])
+    end
+endBtn(f1,"TP Starter",UDim2.new(0,20,0,20),function()
+    TP("Starter")
+end)
